@@ -1,0 +1,81 @@
+# ===== Índice de Dor e Incapacidade no Ombro (SPADI-Brasil) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://www.scielo.br/j/rbfis/a/WdmNMSNCsBRdN4KXdrJ7rKm/?lang=pt (anexo do artigo)
+# REFERÊNCIA: Martins J, Napoles BV, Hoffman CB, Oliveira AS. Versão brasileira do Shoulder Pain and Disability Index: tradução, adaptação cultural e confiabilidade. Rev Bras Fisioter. 2010;14(6):527-536.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - Dor: 5 itens e Incapacidade (função): 8 itens, numa régua de 0 a 10 (texto só nas pontas).
+#  - Cada subescala e o total em % (soma ÷ máximo possível dos itens respondidos × 100).
+# RESULTADOS POSSÍVEIS: números por subescala (sem classificação)
+# TOTAL: 13 itens · 19 linhas para preencher
+
+# >>> CABEÇALHO da seção "Dor" (a frase que o PDF mostra antes da pergunta 1; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 1>
+
+# >>> PONTAS DA RÉGUA dos itens 1 a 5: o texto que o PDF mostra no 0 e no 10 (uma vez só).
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<texto da ponta 0 (mínimo) da escala — opcional>
+<texto da ponta 10 (máximo) da escala — opcional>
+
+# --- Item 1 · Dor · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 1>
+
+# --- Item 2 · Dor · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 2>
+
+# --- Item 3 · Dor · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 3>
+
+# --- Item 4 · Dor · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · Dor · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 5>
+@fim
+
+# >>> CABEÇALHO da seção "Incapacidade" (a frase que o PDF mostra antes da pergunta 6; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 6>
+
+# >>> PONTAS DA RÉGUA dos itens 6 a 13: o texto que o PDF mostra no 0 e no 10 (uma vez só).
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<texto da ponta 0 (mínimo) da escala — opcional>
+<texto da ponta 10 (máximo) da escala — opcional>
+
+# --- Item 6 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 7>
+
+# --- Item 8 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 8>
+
+# --- Item 9 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 9>
+
+# --- Item 10 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 10>
+
+# --- Item 11 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 11>
+
+# --- Item 12 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 12>
+
+# --- Item 13 · Incapacidade · Régua 0–10 · usa as respostas comuns ---
+<enunciado do item 13>
+@fim

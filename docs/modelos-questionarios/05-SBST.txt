@@ -1,0 +1,59 @@
+# ===== STarT Back Screening Tool – Brasil (SBST-Brasil) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://pmc.ncbi.nlm.nih.gov/articles/PMC4228631/ (anexo do artigo)
+# REFERÊNCIA: Pilz B, Vasconcelos RA, Marcondes FB, et al. The Brazilian version of STarT Back Screening Tool – translation, cross-cultural adaptation and reliability. Braz J Phys Ther. 2014;18(5):453-461. © Keele University.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - Itens 1–8: discordo (0) / concordo (1). Item 9: 5 opções; só as duas últimas valem 1.
+#  - Total = soma dos 9 (0–9). Psicossocial = itens 5 a 9 (0–5).
+#  - Total ≤ 3 → Baixo risco; senão, psicossocial ≥ 4 → Alto risco; senão Médio risco.
+# RESULTADOS POSSÍVEIS: Baixo risco · Médio risco · Alto risco
+# TOTAL: 9 itens · 16 linhas para preencher
+
+# >>> RESPOSTAS COMUNS dos itens 1 a 8: cole as 2 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+
+# --- Item 1 · subescala Físico · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 1>
+
+# --- Item 2 · subescala Físico · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 2>
+
+# --- Item 3 · subescala Físico · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 3>
+
+# --- Item 4 · subescala Físico · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · subescala Psicossocial · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 5>
+
+# --- Item 6 · subescala Psicossocial · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · subescala Psicossocial · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 7>
+
+# --- Item 8 · subescala Psicossocial · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 8>
+@fim
+
+# --- Item 9 · subescala Psicossocial · Escolha (5 opções) ---
+<enunciado do item 9>
+<resposta 1 do item 9 — vale 0>
+<resposta 2 do item 9 — vale 0>
+<resposta 3 do item 9 — vale 0>
+<resposta 4 do item 9 — vale 1>
+<resposta 5 do item 9 — vale 1>

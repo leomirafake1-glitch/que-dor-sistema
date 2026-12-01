@@ -1,0 +1,56 @@
+# ===== Questionário de Autoeficácia para Dor (PSEQ) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://www.scielo.br/j/brjp/a/frRbhD7bC8YnRzCp4XRMsNm/?lang=pt (Tabela 1, coluna em português; o PDF do Physiotutors é em inglês)
+# REFERÊNCIA: Sardá Junior JJ, Nicholas MK, Pimenta CAM, Asghari A. Pain-related self-efficacy beliefs in a Brazilian chronic pain patient sample: a psychometric analysis. Stress Health. 2007;23(3):185-190. Original: Nicholas MK. Eur J Pain. 2007;11(2):153-163.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - 10 itens numa régua de 0 a 6 (texto só nas pontas). Total = soma (0–60).
+#  - Total < 40 → Baixa autoeficácia; ≥ 40 → Autoeficácia adequada.
+# RESULTADOS POSSÍVEIS: Baixa autoeficácia · Autoeficácia adequada
+# TOTAL: 10 itens · 12 linhas para preencher
+
+# >>> PONTAS DA RÉGUA dos itens 1 a 10: o texto que o PDF mostra no 0 e no 6 (uma vez só).
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<texto da ponta 0 (mínimo) da escala — opcional>
+<texto da ponta 6 (máximo) da escala — opcional>
+
+# --- Item 1 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 1>
+
+# --- Item 2 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 2>
+
+# --- Item 3 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 3>
+
+# --- Item 4 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 5>
+
+# --- Item 6 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 7>
+
+# --- Item 8 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 8>
+
+# --- Item 9 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 9>
+
+# --- Item 10 · subescala PSEQ · Régua 0–6 · usa as respostas comuns ---
+<enunciado do item 10>
+@fim

@@ -1,0 +1,109 @@
+# ===== Índice de Incapacidade de Oswestry (ODI) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://ensaiosclinicos.gov.br/rg/RBR-9wddjb (anexo "Oswestry Disability Index")
+# REFERÊNCIA: Vigatto R, Alexandre NMC, Correa Filho HR. Development of a Brazilian Portuguese version of the Oswestry Disability Index. Spine. 2007;32(4):481-486. Licença clínica gratuita: Mapi Research Trust (ePROVIDE).
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - 10 seções de 0 a 5 (a 1ª opção vale 0, a 6ª vale 5). Seção em branco fica fora do cálculo.
+#  - Índice % = soma ÷ (5 × seções respondidas) × 100.
+#  - 0–20 mínima · 21–40 moderada · 41–60 intensa · 61–80 "aleijado" · 81–100 "inválido" (rótulos da validação).
+# RESULTADOS POSSÍVEIS: Incapacidade mínima · Incapacidade moderada · Incapacidade intensa · Aleijado · Inválido
+# TOTAL: 10 itens · 70 linhas para preencher
+
+# --- Item 1 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 1>
+<resposta 1 do item 1 — vale 0>
+<resposta 2 do item 1 — vale 1>
+<resposta 3 do item 1 — vale 2>
+<resposta 4 do item 1 — vale 3>
+<resposta 5 do item 1 — vale 4>
+<resposta 6 do item 1 — vale 5>
+
+# --- Item 2 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 2>
+<resposta 1 do item 2 — vale 0>
+<resposta 2 do item 2 — vale 1>
+<resposta 3 do item 2 — vale 2>
+<resposta 4 do item 2 — vale 3>
+<resposta 5 do item 2 — vale 4>
+<resposta 6 do item 2 — vale 5>
+
+# --- Item 3 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 3>
+<resposta 1 do item 3 — vale 0>
+<resposta 2 do item 3 — vale 1>
+<resposta 3 do item 3 — vale 2>
+<resposta 4 do item 3 — vale 3>
+<resposta 5 do item 3 — vale 4>
+<resposta 6 do item 3 — vale 5>
+
+# --- Item 4 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 4>
+<resposta 1 do item 4 — vale 0>
+<resposta 2 do item 4 — vale 1>
+<resposta 3 do item 4 — vale 2>
+<resposta 4 do item 4 — vale 3>
+<resposta 5 do item 4 — vale 4>
+<resposta 6 do item 4 — vale 5>
+
+# --- Item 5 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 5>
+<resposta 1 do item 5 — vale 0>
+<resposta 2 do item 5 — vale 1>
+<resposta 3 do item 5 — vale 2>
+<resposta 4 do item 5 — vale 3>
+<resposta 5 do item 5 — vale 4>
+<resposta 6 do item 5 — vale 5>
+
+# --- Item 6 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 6>
+<resposta 1 do item 6 — vale 0>
+<resposta 2 do item 6 — vale 1>
+<resposta 3 do item 6 — vale 2>
+<resposta 4 do item 6 — vale 3>
+<resposta 5 do item 6 — vale 4>
+<resposta 6 do item 6 — vale 5>
+
+# --- Item 7 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 7>
+<resposta 1 do item 7 — vale 0>
+<resposta 2 do item 7 — vale 1>
+<resposta 3 do item 7 — vale 2>
+<resposta 4 do item 7 — vale 3>
+<resposta 5 do item 7 — vale 4>
+<resposta 6 do item 7 — vale 5>
+
+# --- Item 8 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 8>
+<resposta 1 do item 8 — vale 0>
+<resposta 2 do item 8 — vale 1>
+<resposta 3 do item 8 — vale 2>
+<resposta 4 do item 8 — vale 3>
+<resposta 5 do item 8 — vale 4>
+<resposta 6 do item 8 — vale 5>
+
+# --- Item 9 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 9>
+<resposta 1 do item 9 — vale 0>
+<resposta 2 do item 9 — vale 1>
+<resposta 3 do item 9 — vale 2>
+<resposta 4 do item 9 — vale 3>
+<resposta 5 do item 9 — vale 4>
+<resposta 6 do item 9 — vale 5>
+
+# --- Item 10 · subescala ODI · Escolha (6 opções) ---
+<enunciado do item 10>
+<resposta 1 do item 10 — vale 0>
+<resposta 2 do item 10 — vale 1>
+<resposta 3 do item 10 — vale 2>
+<resposta 4 do item 10 — vale 3>
+<resposta 5 do item 10 — vale 4>
+<resposta 6 do item 10 — vale 5>

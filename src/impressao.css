@@ -1,0 +1,10 @@
+.so-impressao { display: none; }
+
+@media print {
+  .sem-impressao, .MuiDrawer-root, header.MuiAppBar-root { display: none !important; }
+  .so-impressao { display: block; margin-bottom: 12px; }
+  .bloco-impressao { break-inside: avoid; page-break-after: always; border: none !important; }
+  .bloco-impressao:last-child { page-break-after: auto; }
+  main { padding: 0 !important; }
+  body { background: #fff !important; }
+}

@@ -1,0 +1,53 @@
+# ===== Escala de Pensamento Catastrófico sobre a Dor =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://periodicos.usp.br/actafisiatrica/article/view/102905 (PDF do artigo)
+# REFERÊNCIA: Sardá Junior JJ, Nicholas MK, Pereira IA, et al. Validação da Escala de Pensamento Catastrófico sobre a Dor. Acta Fisiátrica. 2008;15(1):31-36.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - 9 itens numa régua de 0 a 5 (quase nunca … quase sempre). Resultado = média dos itens respondidos.
+#  - Média ≥ 3,8 → Positivo; abaixo → Negativo.
+# RESULTADOS POSSÍVEIS: Positivo · Negativo
+# TOTAL: 9 itens · 11 linhas para preencher
+
+# >>> PONTAS DA RÉGUA dos itens 1 a 9: o texto que o PDF mostra no 0 e no 5 (uma vez só).
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<texto da ponta 0 (mínimo) da escala — opcional>
+<texto da ponta 5 (máximo) da escala — opcional>
+
+# --- Item 1 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 1>
+
+# --- Item 2 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 2>
+
+# --- Item 3 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 3>
+
+# --- Item 4 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 5>
+
+# --- Item 6 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 7>
+
+# --- Item 8 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 8>
+
+# --- Item 9 · subescala Catastrofização · Régua 0–5 · usa as respostas comuns ---
+<enunciado do item 9>
+@fim

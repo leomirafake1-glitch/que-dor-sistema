@@ -1,0 +1,7 @@
+.superpowers/
+node_modules
+dist
+*.local
+
+# Arquivos dos questionários (direitos dos autores): ficam só neste computador
+fontes/

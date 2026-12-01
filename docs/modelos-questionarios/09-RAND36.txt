@@ -1,0 +1,205 @@
+# ===== RAND-36 (Qualidade de Vida) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: NENHUMA FONTE COM O TEXTO: o artigo de validação não traz o questionário (o texto em português é o do SF-36 de Ciconelli, licenciado).
+# REFERÊNCIA: Hays RD, Sherbourne CD, Mazel RM. The RAND 36-Item Health Survey 1.0. Health Econ. 1993;2(3):217-227. RAND Health Care: uso livre.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - 36 itens. Cada resposta já é convertida para 0–100 pelo manual RAND.
+#  - 8 domínios = média dos itens do domínio (0–100, maior = melhor). Item 2 não entra em domínio.
+# RESULTADOS POSSÍVEIS: números por subescala (sem classificação)
+# TOTAL: 36 itens · 85 linhas para preencher
+
+# --- Item 1 · subescala Saúde geral · Escolha (5 opções) ---
+<enunciado do item 1>
+<resposta 1 do item 1 — vale 100>
+<resposta 2 do item 1 — vale 75>
+<resposta 3 do item 1 — vale 50>
+<resposta 4 do item 1 — vale 25>
+<resposta 5 do item 1 — vale 0>
+
+# --- Item 2 · Escolha (5 opções) ---
+<enunciado do item 2>
+<resposta 1 do item 2 — vale 100>
+<resposta 2 do item 2 — vale 75>
+<resposta 3 do item 2 — vale 50>
+<resposta 4 do item 2 — vale 25>
+<resposta 5 do item 2 — vale 0>
+
+# >>> RESPOSTAS COMUNS dos itens 3 a 12: cole as 3 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 50>
+<resposta 3 da escala — vale 100>
+
+# --- Item 3 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 3>
+
+# --- Item 4 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 5>
+
+# --- Item 6 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 7>
+
+# --- Item 8 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 8>
+
+# --- Item 9 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 9>
+
+# --- Item 10 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 10>
+
+# --- Item 11 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 11>
+
+# --- Item 12 · subescala Capacidade funcional · Escolha (3 opções) · usa as respostas comuns ---
+<enunciado do item 12>
+@fim
+
+# >>> RESPOSTAS COMUNS dos itens 13 a 16: cole as 2 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 100>
+
+# --- Item 13 · subescala Limitação física · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 13>
+
+# --- Item 14 · subescala Limitação física · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 14>
+
+# --- Item 15 · subescala Limitação física · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 15>
+
+# --- Item 16 · subescala Limitação física · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 16>
+@fim
+
+# >>> RESPOSTAS COMUNS dos itens 17 a 19: cole as 2 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 100>
+
+# --- Item 17 · subescala Limitação emocional · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 17>
+
+# --- Item 18 · subescala Limitação emocional · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 18>
+
+# --- Item 19 · subescala Limitação emocional · Escolha (2 opções) · usa as respostas comuns ---
+<enunciado do item 19>
+@fim
+
+# --- Item 20 · subescala Aspectos sociais · Escolha (5 opções) ---
+<enunciado do item 20>
+<resposta 1 do item 20 — vale 100>
+<resposta 2 do item 20 — vale 75>
+<resposta 3 do item 20 — vale 50>
+<resposta 4 do item 20 — vale 25>
+<resposta 5 do item 20 — vale 0>
+
+# --- Item 21 · subescala Dor · Escolha (6 opções) ---
+<enunciado do item 21>
+<resposta 1 do item 21 — vale 100>
+<resposta 2 do item 21 — vale 80>
+<resposta 3 do item 21 — vale 60>
+<resposta 4 do item 21 — vale 40>
+<resposta 5 do item 21 — vale 20>
+<resposta 6 do item 21 — vale 0>
+
+# --- Item 22 · subescala Dor · Escolha (5 opções) ---
+<enunciado do item 22>
+<resposta 1 do item 22 — vale 100>
+<resposta 2 do item 22 — vale 75>
+<resposta 3 do item 22 — vale 50>
+<resposta 4 do item 22 — vale 25>
+<resposta 5 do item 22 — vale 0>
+
+# >>> RESPOSTAS COMUNS dos itens 23 a 31: cole as 6 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala>
+<resposta 2 da escala>
+<resposta 3 da escala>
+<resposta 4 da escala>
+<resposta 5 da escala>
+<resposta 6 da escala>
+
+# --- Item 23 · subescala Vitalidade · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 23>
+
+# --- Item 24 · subescala Saúde mental · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 24>
+
+# --- Item 25 · subescala Saúde mental · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 25>
+
+# --- Item 26 · subescala Saúde mental · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 26>
+
+# --- Item 27 · subescala Vitalidade · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 27>
+
+# --- Item 28 · subescala Saúde mental · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 28>
+
+# --- Item 29 · subescala Vitalidade · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 29>
+
+# --- Item 30 · subescala Saúde mental · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 30>
+
+# --- Item 31 · subescala Vitalidade · Escolha (6 opções) · usa as respostas comuns ---
+<enunciado do item 31>
+@fim
+
+# --- Item 32 · subescala Aspectos sociais · Escolha (5 opções) ---
+<enunciado do item 32>
+<resposta 1 do item 32 — vale 0>
+<resposta 2 do item 32 — vale 25>
+<resposta 3 do item 32 — vale 50>
+<resposta 4 do item 32 — vale 75>
+<resposta 5 do item 32 — vale 100>
+
+# >>> RESPOSTAS COMUNS dos itens 33 a 36: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala>
+<resposta 2 da escala>
+<resposta 3 da escala>
+<resposta 4 da escala>
+<resposta 5 da escala>
+
+# --- Item 33 · subescala Saúde geral · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 33>
+
+# --- Item 34 · subescala Saúde geral · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 34>
+
+# --- Item 35 · subescala Saúde geral · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 35>
+
+# --- Item 36 · subescala Saúde geral · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 36>
+@fim

@@ -1,0 +1,86 @@
+# ===== Escala AOFAS para Tornozelo e Retropé =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://doi.org/10.1590/S1413-78522008000200009 (Apêndice do artigo; é IMAGEM, o texto precisa ser digitado)
+# REFERÊNCIA: Rodrigues RC, Masiero D, Mizusaki JM, et al. Tradução, adaptação cultural e validação do "American Orthopaedic Foot and Ankle Society (AOFAS) Ankle-Hindfoot Scale". Acta Ortop Bras. 2008;16(2):107-111.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - Dor (máx. 40) + Função (7 itens, máx. 50) + Alinhamento (máx. 10) = 0–100.
+#  - A 1ª opção de cada item é a melhor (vale mais).
+# RESULTADOS POSSÍVEIS: números por subescala (sem classificação)
+# TOTAL: 9 itens · 41 linhas para preencher
+
+# >>> CABEÇALHO da seção "Dor" (a frase que o PDF mostra antes da pergunta 1; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 1>
+
+# --- Item 1 · Dor · Escolha (4 opções) ---
+<enunciado do item 1>
+<resposta 1 do item 1 — vale 40>
+<resposta 2 do item 1 — vale 30>
+<resposta 3 do item 1 — vale 20>
+<resposta 4 do item 1 — vale 0>
+
+# >>> CABEÇALHO da seção "Função" (a frase que o PDF mostra antes da pergunta 2; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 2>
+
+# --- Item 2 · Função · subescala Funcao · Escolha (4 opções) ---
+<enunciado do item 2>
+<resposta 1 do item 2 — vale 10>
+<resposta 2 do item 2 — vale 7>
+<resposta 3 do item 2 — vale 4>
+<resposta 4 do item 2 — vale 0>
+
+# --- Item 3 · Função · subescala Funcao · Escolha (4 opções) ---
+<enunciado do item 3>
+<resposta 1 do item 3 — vale 5>
+<resposta 2 do item 3 — vale 4>
+<resposta 3 do item 3 — vale 2>
+<resposta 4 do item 3 — vale 0>
+
+# --- Item 4 · Função · subescala Funcao · Escolha (3 opções) ---
+<enunciado do item 4>
+<resposta 1 do item 4 — vale 5>
+<resposta 2 do item 4 — vale 3>
+<resposta 3 do item 4 — vale 0>
+
+# --- Item 5 · Função · subescala Funcao · Escolha (3 opções) ---
+<enunciado do item 5>
+<resposta 1 do item 5 — vale 8>
+<resposta 2 do item 5 — vale 4>
+<resposta 3 do item 5 — vale 0>
+
+# --- Item 6 · Função · subescala Funcao · Escolha (3 opções) ---
+<enunciado do item 6>
+<resposta 1 do item 6 — vale 8>
+<resposta 2 do item 6 — vale 4>
+<resposta 3 do item 6 — vale 0>
+
+# --- Item 7 · Função · subescala Funcao · Escolha (3 opções) ---
+<enunciado do item 7>
+<resposta 1 do item 7 — vale 6>
+<resposta 2 do item 7 — vale 3>
+<resposta 3 do item 7 — vale 0>
+
+# --- Item 8 · Função · subescala Funcao · Escolha (2 opções) ---
+<enunciado do item 8>
+<resposta 1 do item 8 — vale 8>
+<resposta 2 do item 8 — vale 0>
+
+# >>> CABEÇALHO da seção "Alinhamento" (a frase que o PDF mostra antes da pergunta 9; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 9>
+
+# --- Item 9 · Alinhamento · Escolha (3 opções) ---
+<enunciado do item 9>
+<resposta 1 do item 9 — vale 10>
+<resposta 2 do item 9 — vale 5>
+<resposta 3 do item 9 — vale 0>

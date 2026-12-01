@@ -1,0 +1,264 @@
+# ===== KOOS – Knee injury and Osteoarthritis Outcome Score (joelho) =====
+#
+# COMO USAR
+#  1. Troque cada linha <...> pelo texto copiado do PDF (uma linha para cada). Pode colar com a numeração
+#     ("1.", "1-", "a)", "S1", "( )", "□"): o app tira sozinho. Linhas que começam com # são ignoradas.
+#  2. No QueDor: Questionários → "Texto oficial" deste questionário → cole o arquivo INTEIRO em
+#     "Colar o questionário inteiro" → "Distribuir nos campos" → confira → "Salvar texto".
+#  3. As instruções ao paciente (o texto de abertura do PDF) vão no campo "Instruções ao paciente" da tela.
+#  Se não souber alguma linha, deixe o <...>: o app mantém o que já estava e avisa.
+#
+# ONDE ESTÁ O TEXTO: https://www.physiotutors.com/pt-br/questionnaires/koos-knee-survey-questionnaire/ (PDF em português)
+# REFERÊNCIA: Roos EM, Roos HP, Lohmander LS, Ekdahl C, Beynnon BD. Knee Injury and Osteoarthritis Outcome Score (KOOS). J Orthop Sports Phys Ther. 1998;28(2):88-96. Use a tradução pt-BR oficial e as regras de uso em www.koos.nu.
+#
+# COMO O QUEDOR PONTUA (já está programado, não precisa fazer nada):
+#  - 42 itens de 0 a 4, na ordem do formulário: Sintomas S1–S5, Rigidez S6–S7, Dor P1–P9, AVD A1–A17, Esporte SP1–SP5, QV Q1–Q4.
+#  - Subescalas: Sintomas (S1–S7), Dor, AVD, Esporte/Lazer, Qualidade de vida. A 1ª resposta de cada item vale 0, a 5ª vale 4.
+#  - Cada subescala = 100 − (média × 25); precisa de metade dos itens respondidos.
+# RESULTADOS POSSÍVEIS: números por subescala (sem classificação)
+# TOTAL: 42 itens · 104 linhas para preencher
+
+# >>> CABEÇALHO da seção "Sintomas" (a frase que o PDF mostra antes da pergunta 1; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 1>
+
+# >>> RESPOSTAS COMUNS dos itens 1 a 3: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 1 · Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 1>
+
+# --- Item 2 · Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 2>
+
+# --- Item 3 · Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 3>
+@fim
+
+# >>> RESPOSTAS COMUNS dos itens 4 a 5: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 4 · Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 4>
+
+# --- Item 5 · Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 5>
+@fim
+
+# >>> CABEÇALHO da seção "Rigidez" (a frase que o PDF mostra antes da pergunta 6; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 6>
+
+# >>> RESPOSTAS COMUNS dos itens 6 a 7: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 6 · Rigidez · subescala Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 6>
+
+# --- Item 7 · Rigidez · subescala Sintomas · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 7>
+@fim
+
+# >>> CABEÇALHO da seção "Dor" (a frase que o PDF mostra antes da pergunta 8; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 8>
+
+# --- Item 8 · Dor · Escolha (5 opções) ---
+<enunciado do item 8>
+<resposta 1 do item 8 — vale 0>
+<resposta 2 do item 8 — vale 1>
+<resposta 3 do item 8 — vale 2>
+<resposta 4 do item 8 — vale 3>
+<resposta 5 do item 8 — vale 4>
+
+# >>> CABEÇALHO da seção "Dor" (a frase que o PDF mostra antes da pergunta 9; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 9>
+
+# >>> RESPOSTAS COMUNS dos itens 9 a 16: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 9 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 9>
+
+# --- Item 10 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 10>
+
+# --- Item 11 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 11>
+
+# --- Item 12 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 12>
+
+# --- Item 13 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 13>
+
+# --- Item 14 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 14>
+
+# --- Item 15 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 15>
+
+# --- Item 16 · Dor · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 16>
+@fim
+
+# >>> CABEÇALHO da seção "AVD" (a frase que o PDF mostra antes da pergunta 17; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 17>
+
+# >>> RESPOSTAS COMUNS dos itens 17 a 33: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 17 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 17>
+
+# --- Item 18 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 18>
+
+# --- Item 19 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 19>
+
+# --- Item 20 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 20>
+
+# --- Item 21 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 21>
+
+# --- Item 22 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 22>
+
+# --- Item 23 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 23>
+
+# --- Item 24 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 24>
+
+# --- Item 25 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 25>
+
+# --- Item 26 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 26>
+
+# --- Item 27 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 27>
+
+# --- Item 28 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 28>
+
+# --- Item 29 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 29>
+
+# --- Item 30 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 30>
+
+# --- Item 31 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 31>
+
+# --- Item 32 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 32>
+
+# --- Item 33 · AVD · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 33>
+@fim
+
+# >>> CABEÇALHO da seção "Esporte/Lazer" (a frase que o PDF mostra antes da pergunta 34; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 34>
+
+# >>> RESPOSTAS COMUNS dos itens 34 a 38: cole as 5 respostas UMA vez só;
+#     valem para todas as perguntas até o @fim. Se alguma pergunta do grupo for diferente, escreva @escala
+#     logo antes dela com as respostas dela, e outra @escala depois com as do grupo.
+@escala
+<resposta 1 da escala — vale 0>
+<resposta 2 da escala — vale 1>
+<resposta 3 da escala — vale 2>
+<resposta 4 da escala — vale 3>
+<resposta 5 da escala — vale 4>
+
+# --- Item 34 · Esporte/Lazer · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 34>
+
+# --- Item 35 · Esporte/Lazer · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 35>
+
+# --- Item 36 · Esporte/Lazer · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 36>
+
+# --- Item 37 · Esporte/Lazer · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 37>
+
+# --- Item 38 · Esporte/Lazer · Escolha (5 opções) · usa as respostas comuns ---
+<enunciado do item 38>
+@fim
+
+# >>> CABEÇALHO da seção "Qualidade de vida" (a frase que o PDF mostra antes da pergunta 39; se não houver, deixe o <...>)
+@cabecalho
+<cabeçalho antes do item 39>
+
+# --- Item 39 · Qualidade de vida · Escolha (5 opções) ---
+<enunciado do item 39>
+<resposta 1 do item 39 — vale 0>
+<resposta 2 do item 39 — vale 1>
+<resposta 3 do item 39 — vale 2>
+<resposta 4 do item 39 — vale 3>
+<resposta 5 do item 39 — vale 4>
+
+# --- Item 40 · Qualidade de vida · Escolha (5 opções) ---
+<enunciado do item 40>
+<resposta 1 do item 40 — vale 0>
+<resposta 2 do item 40 — vale 1>
+<resposta 3 do item 40 — vale 2>
+<resposta 4 do item 40 — vale 3>
+<resposta 5 do item 40 — vale 4>
+
+# --- Item 41 · Qualidade de vida · Escolha (5 opções) ---
+<enunciado do item 41>
+<resposta 1 do item 41 — vale 0>
+<resposta 2 do item 41 — vale 1>
+<resposta 3 do item 41 — vale 2>
+<resposta 4 do item 41 — vale 3>
+<resposta 5 do item 41 — vale 4>
+
+# --- Item 42 · Qualidade de vida · Escolha (5 opções) ---
+<enunciado do item 42>
+<resposta 1 do item 42 — vale 0>
+<resposta 2 do item 42 — vale 1>
+<resposta 3 do item 42 — vale 2>
+<resposta 4 do item 42 — vale 3>
+<resposta 5 do item 42 — vale 4>
