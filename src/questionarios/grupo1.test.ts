@@ -133,7 +133,7 @@ describe('catálogo', () => {
     }
   });
   it('licenciados não têm versões', () => {
-    expect(LICENCIADOS.map((q) => q.codigo).sort()).toEqual(['BPI', 'HAD', 'IAD', 'SF36', 'WOMAC']);
+    expect(LICENCIADOS.map((q) => q.codigo).sort()).toEqual(['BPI', 'HAD', 'IAD', 'SF36']);
     expect(LICENCIADOS.every((q) => q.situacao === 'requer_licenca' && q.versoes.length === 0 && !!q.detentor)).toBe(true);
   });
   it('ids de item são únicos dentro de cada questionário', () => {

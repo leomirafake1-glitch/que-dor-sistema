@@ -46,12 +46,9 @@ fica pronto para envio.
 | Pensamento Catastrófico (EPC) | Livre para uso clínico | |
 | STarT Back (SBST-Brasil) | Livre (não comercial) | © Keele University |
 | PSEQ | Livre | |
-| SPADI-Brasil | Livre | |
-| AOFAS tornozelo/retropé | Publicado | |
 | Fibromialgia (ACR 2010) | Critérios publicados | Mapa corporal com 19 regiões |
 | RAND-36 | Livre | No lugar do SF-36 |
-| KOOS / HOOS | Livre (www.koos.nu) | No lugar do WOMAC |
-| HAD, BPI, IAD/SOPA, WOMAC, SF-36 | **Exigem licença** | Cadastrar pelo editor depois de licenciar |
+| HAD, BPI, IAD/SOPA, SF-36 | **Exigem licença** | Cadastrar pelo editor depois de licenciar |
 
 ## Estrutura
 

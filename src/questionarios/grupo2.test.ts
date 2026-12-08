@@ -103,8 +103,6 @@ describe('KOOS e HOOS (100 − média × 25)', () => {
   });
 });
 
-it('catálogo inclui os 11 validados', () => {
-  expect(VALIDADOS.map((q) => q.codigo)).toEqual(
-    ['EPC', 'DN4', 'ODI', 'PSEQ', 'SBST', 'SPADI', 'FIBROMIALGIA', 'AOFAS', 'RAND36', 'KOOS', 'HOOS'],
-  );
+it('a clínica oferece só os 7 validados escolhidos', () => {
+  expect(VALIDADOS.map((q) => q.codigo)).toEqual(['EPC', 'DN4', 'ODI', 'PSEQ', 'SBST', 'FIBROMIALGIA', 'RAND36']);
 });

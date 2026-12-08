@@ -6,7 +6,11 @@ import { LICENCIADOS } from './licenciados';
 
 export { LICENCIADOS };
 
-export const VALIDADOS: Questionario[] = [EPC, DN4, ODI, PSEQ, SBST, SPADI, FIBROMIALGIA, AOFAS, RAND36, KOOS, HOOS];
+/** Todos os instrumentos montados (pontuação e importação de texto continuam valendo para todos). */
+export const CATALOGO: Questionario[] = [EPC, DN4, ODI, PSEQ, SBST, SPADI, FIBROMIALGIA, AOFAS, RAND36, KOOS, HOOS];
+
+/** Os que a clínica oferece. SPADI, AOFAS, KOOS e HOOS ficaram fora por escolha da clínica. */
+export const VALIDADOS: Questionario[] = [EPC, DN4, ODI, PSEQ, SBST, FIBROMIALGIA, RAND36];
 
 export const REGISTRO_PONTUACAO: Record<string, (itens: Item[], r: Respostas) => Resultado> = {
   odi: pontuarOdi,
@@ -17,7 +21,7 @@ export const REGISTRO_PONTUACAO: Record<string, (itens: Item[], r: Respostas) =>
 };
 
 export function porCodigo(codigo: string): Questionario {
-  const q = [...VALIDADOS, ...LICENCIADOS].find((x) => x.codigo === codigo);
+  const q = [...CATALOGO, ...LICENCIADOS].find((x) => x.codigo === codigo);
   if (!q) throw new Error(`Questionário ${codigo} não existe`);
   return q;
 }

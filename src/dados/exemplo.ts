@@ -81,7 +81,7 @@ export async function carregarExemplo(repo: RepositorioLocal, auth: Autenticacao
   const catalogo = (await repo.listarQuestionarios()).filter((q) => q.versoes.length > 0);
   const porCod = (c: string) => catalogo.find((q) => q.codigo === c)!;
   const odi = porCod('ODI');
-  const outros = ['DN4', 'EPC', 'PSEQ', 'SBST', 'SPADI', 'FIBROMIALGIA', 'AOFAS', 'RAND36', 'KOOS', 'HOOS'].map(porCod);
+  const outros = ['DN4', 'EPC', 'PSEQ', 'SBST', 'FIBROMIALGIA', 'RAND36'].map(porCod);
   const odiValor = [1, 2, 3, 4, 5, 0, 1, 2];
 
   const pedidos: Pedido[] = [];
