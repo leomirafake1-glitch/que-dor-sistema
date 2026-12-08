@@ -33,6 +33,8 @@ export interface Repositorio {
   duplicarQuestionario(id: string): Promise<Questionario>;
   usoDoQuestionario(id: string): Promise<{ respostas: number; pacientes: number; pendentes: number }>;
   excluirQuestionario(id: string): Promise<void>;
+  renomearQuestionario(id: string, nome: string): Promise<void>;
+  ocultarQuestionario(id: string, oculto: boolean): Promise<void>;
   criarPedido(pacienteId: string, questionarioIds: string[]): Promise<Pedido>;
   pedidoPorToken(token: string): Promise<{ pedido?: Pedido; estado: EstadoPedido }>;
   pacientePorCpf(cpf: string, nascimento: string): Promise<Paciente | null>;

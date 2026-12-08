@@ -1,5 +1,6 @@
 import type { Faixa, Item, PontuacaoConfiguravel, Regra, Respostas, Resultado } from './tipos';
 
+import { naoPontua } from './tipos';
 export function faixaDe(valor: number, faixas: Faixa[] = []): string | undefined {
   return faixas.find((f) => f.de <= valor && valor <= f.ate)?.rotulo;
 }
@@ -17,7 +18,7 @@ export function maximoDoItem(item: Item): number {
 
 /** Valor numérico da resposta, ou null se em branco / não pontuável. */
 export function valorDoItem(item: Item, v: Respostas[string]): number | null {
-  if (item.tipo === 'texto' || v === null || v === undefined) return null;
+  if (naoPontua(item.tipo) || v === null || v === undefined) return null;
   if (Array.isArray(v)) return v.length;
   return typeof v === 'number' ? v : null;
 }

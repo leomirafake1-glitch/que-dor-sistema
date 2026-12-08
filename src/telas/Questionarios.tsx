@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Alert, Box, Button, Chip, List, ListItem, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem, Paper, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import ViewModuleIcon from '@mui/icons-material/ViewModule';
 import ViewListIcon from '@mui/icons-material/ViewList';
 import Grid from '@mui/material/Grid2';
@@ -72,6 +72,7 @@ export default function Questionarios() {
   const [lista, setLista] = useState<Questionario[]>([]);
   const [erro, setErro] = useState('');
   const [excluindo, setExcluindo] = useState<{ q: Questionario; uso: { respostas: number; pacientes: number; pendentes: number } } | null>(null);
+  const [renomeando, setRenomeando] = useState<{ q: Questionario; nome: string } | null>(null);
   const [visao, setVisao] = useState<'cartoes' | 'barras'>(() => (localStorage.getItem(CHAVE_VISAO) === 'barras' ? 'barras' : 'cartoes'));
   const mudarVisao = (v: 'cartoes' | 'barras' | null) => {
     if (!v) return;
@@ -81,6 +82,22 @@ export default function Questionarios() {
 
   const carregar = async () => setLista(await repo.listarQuestionarios());
   useEffect(() => { carregar(); }, [repo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const acao = async (f: () => Promise<void>) => {
+    try {
+      await f();
+    } catch (e) {
+      setErro((e as Error).message);
+    }
+    carregar();
+  };
+  const remover = (q: Questionario) => acao(() => repo.ocultarQuestionario(q.id, true));
+  const gerir = (q: Questionario) => (
+    <>
+      <Button size="small" onClick={() => setRenomeando({ q, nome: q.nome })}>Renomear</Button>
+      <Button size="small" color="error" onClick={() => remover(q)}>Remover da lista</Button>
+    </>
+  );
 
   const duplicar = async (q: Questionario) => {
     try {
@@ -120,9 +137,11 @@ export default function Questionarios() {
     await carregar();
   };
 
-  const validados = lista.filter((q) => q.validado && q.situacao !== 'requer_licenca');
-  const licenciados = lista.filter((q) => q.situacao === 'requer_licenca');
-  const daClinica = lista.filter((q) => !q.validado);
+  const ativos = lista.filter((q) => !q.oculto);
+  const removidos = lista.filter((q) => q.oculto);
+  const validados = ativos.filter((q) => q.validado && q.situacao !== 'requer_licenca');
+  const licenciados = ativos.filter((q) => q.situacao === 'requer_licenca');
+  const daClinica = ativos.filter((q) => !q.validado);
 
   return (
     <Stack spacing={3}>
@@ -153,6 +172,7 @@ export default function Questionarios() {
           <>
             <Button size="small" variant="outlined" color="secondary" onClick={() => navegar(`/questionarios/${q.id}/texto`)}>Texto oficial</Button>
             <Button size="small" onClick={() => duplicar(q)} disabled={q.situacao !== 'pronto'}>Duplicar</Button>
+            {gerir(q)}
           </>
         ))}
       </section>
@@ -162,6 +182,7 @@ export default function Questionarios() {
         {daClinica.length === 0 ? <Typography color="text.secondary">Nenhum questionário próprio ainda.</Typography> : grade('Da clínica', daClinica, (q) => (
           <>
             <Button size="small" variant="outlined" color="secondary" onClick={() => navegar(`/questionarios/${q.id}`)}>Editar</Button>
+            <Button size="small" onClick={() => setRenomeando({ q, nome: q.nome })}>Renomear</Button>
             <Button size="small" color="error" onClick={() => pedirExclusao(q)}>Excluir</Button>
           </>
         ))}
@@ -169,8 +190,36 @@ export default function Questionarios() {
 
       <section>
         <Typography variant="h6" component="h2" gutterBottom>Requer licença</Typography>
-        {grade('Requer licença', licenciados, () => null)}
+        {grade('Requer licença', licenciados, gerir)}
       </section>
+
+      {removidos.length > 0 && (
+        <section>
+          <Typography variant="h6" component="h2" gutterBottom>Removidos da lista</Typography>
+          <Typography variant="body2" color="text.secondary" mb={2}>
+            Não aparecem para envio. Respostas e links já enviados continuam valendo.
+          </Typography>
+          {grade('Removidos da lista', removidos, (q) => (
+            <Button size="small" variant="outlined" color="secondary" onClick={() => acao(() => repo.ocultarQuestionario(q.id, false))}>Restaurar</Button>
+          ))}
+        </section>
+      )}
+
+      <Dialog open={!!renomeando} onClose={() => setRenomeando(null)} fullWidth maxWidth="sm">
+        <DialogTitle>Renomear questionário</DialogTitle>
+        <DialogContent>
+          <TextField autoFocus fullWidth margin="dense" label="Nome" value={renomeando?.nome ?? ''}
+            onChange={(e) => setRenomeando((r) => r && { ...r, nome: e.target.value })} />
+          {renomeando?.q.validado && (
+            <Typography variant="body2" color="text.secondary" mt={1}>Muda só o nome mostrado. Perguntas e pontuação continuam as mesmas.</Typography>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button color="inherit" onClick={() => setRenomeando(null)}>Cancelar</Button>
+          <Button variant="contained" color="secondary" disabled={!renomeando?.nome.trim()}
+            onClick={() => { const r = renomeando!; setRenomeando(null); acao(() => repo.renomearQuestionario(r.q.id, r.nome)); }}>Salvar</Button>
+        </DialogActions>
+      </Dialog>
       <Confirmar
         aberto={!!excluindo}
         titulo="Excluir questionário"

@@ -6,8 +6,13 @@ import { Classificacoes, Numeros } from './CartaoResultado';
 export function textoDaResposta(item: Item, v: ValorResposta | undefined, regioes?: string[]): string {
   if (v === null || v === undefined || v === '') return '— (em branco)';
   if (item.tipo === 'texto') return String(v);
+  if (item.tipo === 'lista') {
+    const linhas = Array.isArray(v) ? (v as string[][]) : [];
+    if (!linhas.length) return '— (em branco)';
+    return linhas.map((l) => l.map((x, j) => (x.trim() ? `${item.campos?.[j] ?? ''}: ${x.trim()}` : '')).filter(Boolean).join(' · ')).join(' | ');
+  }
   if (item.tipo === 'sim_nao') return v === 1 ? 'Sim' : 'Não';
-  if (item.tipo === 'mapa_corporal') return Array.isArray(v) && v.length ? v.map((i) => (regioes ?? item.regioes ?? [])[i]).join(', ') : 'Nenhuma região';
+  if (item.tipo === 'mapa_corporal') return Array.isArray(v) && v.length ? (v as number[]).map((i) => (regioes ?? item.regioes ?? [])[i]).join(', ') : 'Nenhuma região';
   if (item.tipo === 'escala') return String(v);
   const o = item.opcoes?.find((x) => x.valor === v);
   return o ? `${o.rotulo} (${o.valor})` : String(v);

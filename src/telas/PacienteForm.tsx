@@ -50,7 +50,7 @@ export default function PacienteForm() {
 
   if (naoEncontrado) return <Alert severity="error">Paciente não encontrado.</Alert>;
 
-  const prontos = questionarios.filter((q) => q.situacao === 'pronto');
+  const prontos = questionarios.filter((q) => q.situacao === 'pronto' && !q.oculto);
   const aguardando = questionarios.filter((q) => q.situacao === 'requer_texto').length;
 
   const salvar = async (e: FormEvent) => {

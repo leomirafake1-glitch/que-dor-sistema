@@ -1,4 +1,5 @@
 import type { Item, Paciente, Pedido, Profissional, Questionario, Respostas, Resposta } from '../dominio/tipos';
+import { naoPontua } from '../dominio/tipos';
 import { cpfValido, diaLocal } from '../util/cpf';
 import {
   ErroDados, type Calcular, type EstadoPedido, type FiltroRelatorio, type NovoPaciente,
@@ -23,17 +24,21 @@ export interface Estado {
   respostas: Resposta[];
   termo: string;
   textos: Record<string, TextoOficial>;
+  /** Questionários tirados da lista de envio. */
+  ocultos: string[];
 }
 
 /** Texto oficial colado pela clínica num questionário validado: muda só enunciados, rótulos e instruções. */
 export interface TextoOficial {
   instrucoes: string;
+  /** Nome dado pela clínica (vai junto com o texto para o paciente ver o mesmo nome). */
+  nome?: string;
   /** opcoes: rótulo de cada opção; numa régua (escala), as 2 pontas [mínimo, máximo]. */
   itens: Record<string, { enunciado: string; opcoes?: string[]; cabecalho?: string }>;
 }
 
 const vazio = (): Estado => ({
-  profissionais: [], senhas: {}, pacientes: [], questionarios: [], pedidos: [], respostas: [], termo: TERMO_PADRAO, textos: {},
+  profissionais: [], senhas: {}, pacientes: [], questionarios: [], pedidos: [], respostas: [], termo: TERMO_PADRAO, textos: {}, ocultos: [],
 });
 
 export const novoId = () => crypto.randomUUID();
@@ -164,11 +169,14 @@ export class RepositorioLocal implements Repositorio {
   }
 
   private todos(): Questionario[] {
-    return [...this.validados.map((q) => this.comTexto(q)), ...this.s.questionarios];
+    const ocultos = new Set(this.s.ocultos ?? []);
+    return [...this.validados.map((q) => this.comTexto(q)), ...this.s.questionarios]
+      .map((q) => (ocultos.has(q.id) ? { ...q, oculto: true } : q));
   }
 
   private comTexto(q: Questionario): Questionario {
     const t = this.s.textos[q.id];
+    if (t?.nome) q = { ...q, nome: t.nome };
     if (!t || q.situacao === 'requer_licenca') return q;
     const [v] = q.versoes;
     const itens = v.itens.map((i) => {
@@ -214,7 +222,8 @@ export class RepositorioLocal implements Repositorio {
       if (ti?.opcoes && i.tipo === 'escala' && ti.opcoes.length !== 2)
         throw new ErroDados(`O item "${i.id}" é uma régua: informe só as 2 pontas`);
     }
-    this.s.textos[id] = t;
+    const nome = t.nome ?? this.s.textos[id]?.nome;
+    this.s.textos[id] = nome ? { ...t, nome } : t;
     await this.gravar();
     return this.comTexto(q);
   }
@@ -260,6 +269,25 @@ export class RepositorioLocal implements Repositorio {
       pacientes: new Set(respostas.map((r) => r.pacienteId)).size,
       pendentes: this.s.pedidos.filter((p) => p.itens.some((i) => i.questionarioId === id && !i.respostaId)).length,
     };
+  }
+
+  /** Muda o nome mostrado. Nos validados e nos que exigem licença o nome fica guardado junto do texto. */
+  async renomearQuestionario(id: string, nome: string) {
+    const n = nome.trim();
+    if (!n) throw new ErroDados('Informe o nome', 'nome');
+    const proprio = this.s.questionarios.find((q) => q.id === id);
+    if (proprio) proprio.nome = n;
+    else if (this.validados.some((v) => v.id === id)) this.s.textos[id] = { ...(this.s.textos[id] ?? { instrucoes: '', itens: {} }), nome: n };
+    else throw new ErroDados('Questionário não encontrado');
+    await this.gravar();
+  }
+
+  /** Tira (ou devolve) o questionário da lista de envio; respostas e links já enviados continuam valendo. */
+  async ocultarQuestionario(id: string, oculto: boolean) {
+    if (!this.todos().some((q) => q.id === id)) throw new ErroDados('Questionário não encontrado');
+    const resto = (this.s.ocultos ?? []).filter((x) => x !== id);
+    this.s.ocultos = oculto ? [...resto, id] : resto;
+    await this.gravar();
   }
 
   /** Exclui um questionário da clínica, as respostas dele e a sua entrada nos links (link que fica vazio é apagado). */
@@ -393,7 +421,16 @@ export function validarRespostas(itens: Item[], r: Respostas): Respostas {
   const limpas: Respostas = {};
   let pontuaveis = 0;
   itens.forEach((i, k) => {
-    const v = r[i.id];
+    let v = r[i.id];
+    // Lista: só as linhas com algo escrito; nenhuma linha = em branco.
+    if (i.tipo === 'lista' && Array.isArray(v)) {
+      const n = i.campos?.length ?? 0;
+      if (v.length > 50 || !v.every((l) => Array.isArray(l) && l.length === n && l.every((x) => typeof x === 'string' && x.length <= 500))) {
+        throw new ErroDados(`Resposta inválida na pergunta ${k + 1}.`);
+      }
+      const linhas = (v as string[][]).filter((l) => l.some((x) => x.trim()));
+      v = linhas.length ? linhas : null;
+    }
     const vazio = v === undefined || v === null || (typeof v === 'string' && !v.trim());
     if (vazio) {
       if (i.obrigatorio) throw new ErroDados(`Pergunta obrigatória sem resposta (${k + 1}).`);
@@ -401,15 +438,16 @@ export function validarRespostas(itens: Item[], r: Respostas): Respostas {
     }
     const ok =
       i.tipo === 'texto' ? typeof v === 'string'
+      : i.tipo === 'lista' ? Array.isArray(v)
       : i.tipo === 'sim_nao' ? v === 0 || v === 1
       : i.tipo === 'escala' ? Number.isInteger(v) && (v as number) >= (i.min ?? 0) && (v as number) <= (i.max ?? 10)
       : i.tipo === 'escolha' ? typeof v === 'number' && (i.opcoes ?? []).some((o) => o.valor === v)
-      : Array.isArray(v) && new Set(v).size === v.length && v.every((x) => Number.isInteger(x) && x >= 0 && x < (i.regioes?.length ?? 0));
+      : Array.isArray(v) && new Set(v as unknown[]).size === v.length && (v as unknown[]).every((x) => typeof x === 'number' && Number.isInteger(x) && x >= 0 && x < (i.regioes?.length ?? 0));
     if (!ok) throw new ErroDados(`Resposta inválida na pergunta ${k + 1}.`);
     limpas[i.id] = v;
-    if (i.tipo !== 'texto') pontuaveis++;
+    if (!naoPontua(i.tipo)) pontuaveis++;
   });
-  if (pontuaveis === 0 && itens.some((i) => i.tipo !== 'texto')) throw new ErroDados('Responda pelo menos uma pergunta.');
+  if (pontuaveis === 0 && itens.some((i) => !naoPontua(i.tipo))) throw new ErroDados('Responda pelo menos uma pergunta.');
   return limpas;
 }
 

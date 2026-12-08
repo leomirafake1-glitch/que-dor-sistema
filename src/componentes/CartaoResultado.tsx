@@ -60,7 +60,7 @@ export default function CartaoResultado({ q, respostas }: { q: Questionario; res
       <Stack spacing={1.5}>
         <Classificacoes r={ultima} />
         <Numeros q={q} r={ultima} />
-        {mapa && Array.isArray(marcadas) && <MapaCorporal regioes={mapa.regioes ?? []} valor={marcadas} leitura />}
+        {mapa && Array.isArray(marcadas) && <MapaCorporal regioes={mapa.regioes ?? []} valor={marcadas as number[]} leitura />}
         {respostas.length >= 2 && (
           <Box>
             <Typography variant="subtitle2">Evolução</Typography>

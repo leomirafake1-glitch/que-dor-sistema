@@ -1,4 +1,5 @@
 import type { Item, Pedido, Questionario, Respostas, Resposta } from '../dominio/tipos';
+import { naoPontua } from '../dominio/tipos';
 import { calcular } from '../questionarios';
 import { REGIOES_FM } from '../questionarios/regioes';
 import { preencherTextoDeTeste } from '../questionarios/texto';
@@ -53,7 +54,7 @@ export const PROPRIO_EXEMPLO: Questionario = {
 function responderItem(i: Item, g: number, k: number): Respostas[string] {
   const var_ = ((k * 37) % 7) / 20 - 0.15; // variação determinística entre itens
   const x = Math.max(0, Math.min(1, g + var_));
-  if (i.tipo === 'texto') return null;
+  if (naoPontua(i.tipo)) return null;
   if (i.tipo === 'sim_nao') return x > 0.5 ? 1 : 0;
   if (i.tipo === 'escala') return Math.round((i.min ?? 0) + x * ((i.max ?? 10) - (i.min ?? 0)));
   if (i.tipo === 'mapa_corporal') return Array.from({ length: Math.round(x * (i.regioes?.length ?? 0)) }, (_, j) => j);

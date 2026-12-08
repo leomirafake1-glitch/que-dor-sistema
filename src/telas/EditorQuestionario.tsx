@@ -6,7 +6,8 @@ import {
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import DeleteIcon from '@mui/icons-material/Delete';
-import type { Faixa, Item, PontuacaoConfiguravel, Questionario, Regra, TipoItem } from '../dominio/tipos';
+import type { Faixa, Item, PontuacaoConfiguravel, Questionario, Regra, Respostas, TipoItem } from '../dominio/tipos';
+import { naoPontua } from '../dominio/tipos';
 import { useDados } from '../dados/contexto';
 import { REGIOES_FM } from '../questionarios/regioes';
 import PerguntaItem from '../componentes/PerguntaItem';
@@ -20,6 +21,7 @@ const TIPOS: { v: TipoItem; r: string }[] = [
   { v: 'sim_nao', r: 'Sim / Não' },
   { v: 'texto', r: 'Texto livre (não pontua)' },
   { v: 'mapa_corporal', r: 'Mapa corporal' },
+  { v: 'lista', r: 'Lista com linhas repetíveis (não pontua)' },
 ];
 const REGRAS: { v: Regra; r: string }[] = [
   { v: 'soma', r: 'Soma' }, { v: 'media', r: 'Média' }, { v: 'percentual', r: 'Percentual (% do máximo)' },
@@ -65,7 +67,8 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover }: {
   item: Item; n: number; total: number; onChange: (i: Item) => void; onMover: (d: -1 | 1) => void; onRemover: () => void;
 }) {
   const mudarTipo = (tipo: TipoItem) => {
-    const base: Item = { id: item.id, tipo, enunciado: item.enunciado, obrigatorio: item.obrigatorio, subescala: tipo === 'texto' ? undefined : item.subescala ?? 'Total' };
+    const base: Item = { id: item.id, tipo, enunciado: item.enunciado, obrigatorio: item.obrigatorio, subescala: naoPontua(tipo) ? undefined : item.subescala ?? 'Total', secao: item.secao, cabecalho: item.cabecalho };
+    if (tipo === 'lista') base.campos = ['Nome do tratamento', 'Quando iniciou?', 'Qual a dose/frequência do tratamento?'];
     if (tipo === 'escala') Object.assign(base, { min: 0, max: 10 });
     if (tipo === 'escolha') base.opcoes = [{ rotulo: '', valor: 0 }, { rotulo: '', valor: 1 }];
     if (tipo === 'mapa_corporal') base.regioes = REGIOES_FM;
@@ -88,7 +91,7 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover }: {
           <TextField select size="small" label="Tipo" value={item.tipo} sx={{ minWidth: 200 }} onChange={(e) => mudarTipo(e.target.value as TipoItem)}>
             {TIPOS.map((t) => <MenuItem key={t.v} value={t.v}>{t.r}</MenuItem>)}
           </TextField>
-          {item.tipo !== 'texto' && (
+          {!naoPontua(item.tipo) && (
             <TextField size="small" label="Subescala" value={item.subescala ?? ''} helperText="Itens com a mesma subescala são somados juntos"
               onChange={(e) => onChange({ ...item, subescala: e.target.value })} />
           )}
@@ -117,6 +120,28 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover }: {
             <Box><Button size="small" onClick={() => onChange({ ...item, opcoes: [...(item.opcoes ?? []), { rotulo: '', valor: item.opcoes?.length ?? 0 }] })}>Adicionar opção</Button></Box>
           </Stack>
         )}
+        {item.tipo === 'lista' && (
+          <Stack spacing={1}>
+            <Typography variant="body2" color="text.secondary">Campos de cada linha. O paciente preenche uma linha e pode clicar em "Adicionar mais".</Typography>
+            {(item.campos ?? []).map((c, k) => (
+              <Stack key={k} direction="row" spacing={1} alignItems="center">
+                <TextField size="small" label={`Campo ${k + 1}`} value={c} sx={{ flex: 1 }}
+                  onChange={(e) => onChange({ ...item, campos: item.campos!.map((x, j) => (j === k ? e.target.value : x)) })} />
+                <IconButton aria-label={`Remover campo ${k + 1}`} disabled={item.campos!.length <= 1}
+                  onClick={() => onChange({ ...item, campos: item.campos!.filter((_, j) => j !== k) })}><DeleteIcon /></IconButton>
+              </Stack>
+            ))}
+            <Box><Button size="small" onClick={() => onChange({ ...item, campos: [...(item.campos ?? []), ''] })}>Adicionar campo</Button></Box>
+          </Stack>
+        )}
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+          <TextField size="small" label="Tela (opcional)" value={item.secao ?? ''} sx={{ minWidth: 200 }}
+            helperText="Perguntas seguidas com o mesmo nome aparecem juntas numa tela só"
+            onChange={(e) => onChange({ ...item, secao: e.target.value || undefined })} />
+          <TextField size="small" fullWidth multiline label="Texto acima da pergunta (opcional)" value={item.cabecalho ?? ''}
+            helperText='Ex.: "Marque na escala de 0 a 10 o quanto a dor interferiu na sua:"'
+            onChange={(e) => onChange({ ...item, cabecalho: e.target.value || undefined })} />
+        </Stack>
         {item.tipo === 'mapa_corporal' && (
           <Typography variant="body2" color="text.secondary">O paciente marca regiões no desenho do corpo (19 regiões). Pontua o número de regiões marcadas.</Typography>
         )}
@@ -131,6 +156,7 @@ export default function EditorQuestionario() {
   const navegar = useNavigate();
   const [q, setQ] = useState<Questionario | null>(null);
   const [itens, setItens] = useState<Item[]>([novoItem()]);
+  const [respPrevia, setRespPrevia] = useState<Respostas>({});
   const [regras, setRegras] = useState<Record<string, RegraTxt>>({});
   const [usarTotal, setUsarTotal] = useState(false);
   const [total, setTotal] = useState<RegraTxt>({ regra: 'soma', faixas: [] });
@@ -158,7 +184,7 @@ export default function EditorQuestionario() {
   }, [repo, id]);
 
   const subescalas = useMemo(
-    () => [...new Set(itens.filter((i) => i.tipo !== 'texto' && i.subescala?.trim()).map((i) => i.subescala!.trim()))],
+    () => [...new Set(itens.filter((i) => !naoPontua(i.tipo) && i.subescala?.trim()).map((i) => i.subescala!.trim()))],
     [itens],
   );
 
@@ -185,6 +211,7 @@ export default function EditorQuestionario() {
       if (itens.some((i) => !i.enunciado.trim())) throw new Error('Toda pergunta precisa de enunciado.');
       if (itens.some((i) => i.tipo === 'escala' && (i.min ?? 0) >= (i.max ?? 0))) throw new Error('Na escala, o máximo precisa ser maior que o mínimo.');
       if (itens.some((i) => i.tipo === 'escolha' && (i.opcoes ?? []).some((o) => !o.rotulo.trim()))) throw new Error('Toda opção precisa de texto.');
+      if (itens.some((i) => i.tipo === 'lista' && (!i.campos?.length || i.campos.some((c) => !c.trim())))) throw new Error('Todo campo da lista precisa de nome.');
       const pontuacao: PontuacaoConfiguravel = {
         tipo: 'configuravel',
         subescalas: subescalas.map((nome) => ({ nome, ...converter(regraDe(nome)) })),
@@ -259,7 +286,7 @@ export default function EditorQuestionario() {
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Pré-visualização (como o paciente vê)</Typography>
           {meta.instrucoes && <Typography color="text.secondary" paragraph>{meta.instrucoes}</Typography>}
-          <Stack spacing={3}>{itens.map((i, k) => <PerguntaItem key={i.id} item={i} numero={k + 1} valor={undefined} onChange={() => {}} />)}</Stack>
+          <Stack spacing={3}>{itens.map((i, k) => <PerguntaItem key={i.id} item={i} numero={k + 1} valor={respPrevia[i.id]} onChange={(v) => setRespPrevia((r) => ({ ...r, [i.id]: v }))} />)}</Stack>
         </Paper>
       )}
 

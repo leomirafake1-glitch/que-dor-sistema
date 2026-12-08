@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Slider, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Divider, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Slider, Stack, TextField, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { Item, ValorResposta } from '../dominio/tipos';
 import MapaCorporal from './MapaCorporal';
@@ -51,11 +51,39 @@ export default function PerguntaItem({ item, numero, valor, onChange }: Props) {
     );
   }
 
+  if (item.tipo === 'lista') {
+    const campos = item.campos ?? [];
+    const vazia = () => campos.map(() => '');
+    const linhas = Array.isArray(valor) && Array.isArray(valor[0]) ? (valor as string[][]) : [vazia()];
+    const mudar = (k: number, j: number, x: string) => onChange(linhas.map((l, a) => (a === k ? l.map((y, b) => (b === j ? x : y)) : l)));
+    return (
+      <FormControl fullWidth>
+        {titulo}
+        <Stack spacing={2} divider={<Divider flexItem />}>
+          {linhas.map((l, k) => (
+            <Stack key={k} spacing={1}>
+              {campos.map((c, j) => (
+                <TextField key={j} variant="standard" fullWidth label={c} value={l[j] ?? ''} onChange={(e) => mudar(k, j, e.target.value)}
+                  slotProps={{ htmlInput: { 'aria-label': `${c} (${k + 1})` } }} />
+              ))}
+              {linhas.length > 1 && (
+                <Box textAlign="right"><Button size="small" color="inherit" onClick={() => onChange(linhas.filter((_, a) => a !== k))}>Remover</Button></Box>
+              )}
+            </Stack>
+          ))}
+        </Stack>
+        <Box textAlign="center" mt={2}>
+          <Button disabled={linhas.length >= 50} onClick={() => onChange([...linhas, vazia()])}>Adicionar mais</Button>
+        </Box>
+      </FormControl>
+    );
+  }
+
   if (item.tipo === 'mapa_corporal') {
     return (
       <FormControl fullWidth>
         {titulo}
-        <MapaCorporal regioes={item.regioes ?? []} valor={Array.isArray(valor) ? valor : []} onChange={onChange} />
+        <MapaCorporal regioes={item.regioes ?? []} valor={Array.isArray(valor) ? (valor as number[]) : []} onChange={onChange} />
       </FormControl>
     );
   }
@@ -125,5 +153,6 @@ export default function PerguntaItem({ item, numero, valor, onChange }: Props) {
 export function respondido(item: Item, v: ValorResposta | undefined): boolean {
   if (v === null || v === undefined) return false;
   if (typeof v === 'string') return v.trim() !== '';
+  if (item.tipo === 'lista') return Array.isArray(v) && (v as string[][]).some((l) => l.some((x) => x.trim()));
   return true;
 }

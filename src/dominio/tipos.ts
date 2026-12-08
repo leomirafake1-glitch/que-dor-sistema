@@ -1,4 +1,7 @@
-export type TipoItem = 'escolha' | 'escala' | 'sim_nao' | 'texto' | 'mapa_corporal';
+export type TipoItem = 'escolha' | 'escala' | 'sim_nao' | 'texto' | 'mapa_corporal' | 'lista';
+
+/** Texto livre e lista não entram na pontuação. */
+export const naoPontua = (tipo: TipoItem) => tipo === 'texto' || tipo === 'lista';
 
 export interface Opcao {
   rotulo: string;
@@ -15,6 +18,8 @@ export interface Item {
   rotuloMin?: string;
   rotuloMax?: string;
   regioes?: string[];
+  /** Tipo lista: nome de cada campo da linha (ex.: Nome do tratamento, Quando iniciou?). */
+  campos?: string[];
   obrigatorio: boolean;
   subescala?: string;
   secao?: string;
@@ -38,7 +43,7 @@ export interface PontuacaoConfiguravel {
 
 export type Pontuacao = PontuacaoConfiguravel | { tipo: 'personalizada'; funcao: string };
 
-export type ValorResposta = number | string | number[] | null;
+export type ValorResposta = number | string | number[] | string[][] | null;
 export type Respostas = Record<string, ValorResposta>;
 
 export interface Resultado {
@@ -67,6 +72,8 @@ export interface Questionario {
   referencia: string;
   validado: boolean;
   situacao: Situacao;
+  /** Removido da lista de envio pela clínica (dá para restaurar). */
+  oculto?: boolean;
   detentor?: string;
   classificacoesPossiveis: string[];
   versoes: Versao[];
