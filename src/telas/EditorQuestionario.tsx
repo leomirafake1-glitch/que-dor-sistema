@@ -6,6 +6,7 @@ import {
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import DeleteIcon from '@mui/icons-material/Delete';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import type { Faixa, Item, PontuacaoConfiguravel, Questionario, Regra, Respostas, TipoItem } from '../dominio/tipos';
 import { naoPontua } from '../dominio/tipos';
 import { useDados } from '../dados/contexto';
@@ -63,8 +64,8 @@ function FaixasEditor({ nome, valor, onChange }: { nome: string; valor: RegraTxt
   );
 }
 
-function ItemEditor({ item, n, total, onChange, onMover, onRemover }: {
-  item: Item; n: number; total: number; onChange: (i: Item) => void; onMover: (d: -1 | 1) => void; onRemover: () => void;
+function ItemEditor({ item, n, total, onChange, onMover, onRemover, onCopiar }: {
+  item: Item; n: number; total: number; onChange: (i: Item) => void; onMover: (d: -1 | 1) => void; onRemover: () => void; onCopiar: () => void;
 }) {
   const mudarTipo = (tipo: TipoItem) => {
     const base: Item = { id: item.id, tipo, enunciado: item.enunciado, obrigatorio: item.obrigatorio, subescala: naoPontua(tipo) ? undefined : item.subescala ?? 'Total', secao: item.secao, cabecalho: item.cabecalho };
@@ -82,11 +83,12 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover }: {
         <Box>
           <Tooltip title="Subir"><span><IconButton aria-label="Subir" disabled={n === 1} onClick={() => onMover(-1)}><ArrowUpwardIcon /></IconButton></span></Tooltip>
           <Tooltip title="Descer"><span><IconButton aria-label="Descer" disabled={n === total} onClick={() => onMover(1)}><ArrowDownwardIcon /></IconButton></span></Tooltip>
+          <Tooltip title="Criar outra igual logo abaixo (mesmo tipo, régua e tela)"><IconButton aria-label="Criar outra igual abaixo" onClick={onCopiar}><ContentCopyIcon /></IconButton></Tooltip>
           <Tooltip title="Remover"><span><IconButton aria-label="Remover pergunta" disabled={total === 1} onClick={onRemover}><DeleteIcon /></IconButton></span></Tooltip>
         </Box>
       </Stack>
       <Stack spacing={2}>
-        <TextField fullWidth multiline label="Enunciado" value={item.enunciado} onChange={(e) => onChange({ ...item, enunciado: e.target.value })} />
+        <TextField fullWidth multiline label="Enunciado" helperText={item.secao ? 'Numa tela com várias réguas, aqui vai só o nome de cada uma (ex.: Humor). A frase comum vai em "Texto acima da pergunta" da primeira.' : undefined} value={item.enunciado} onChange={(e) => onChange({ ...item, enunciado: e.target.value })} />
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <TextField select size="small" label="Tipo" value={item.tipo} sx={{ minWidth: 200 }} onChange={(e) => mudarTipo(e.target.value as TipoItem)}>
             {TIPOS.map((t) => <MenuItem key={t.v} value={t.v}>{t.r}</MenuItem>)}
@@ -265,7 +267,8 @@ export default function EditorQuestionario() {
         <ItemEditor key={i.id} item={i} n={k + 1} total={itens.length}
           onChange={(novo) => setItens(itens.map((x, j) => (j === k ? novo : x)))}
           onMover={(d) => mover(k, d)}
-          onRemover={() => setItens(itens.filter((_, j) => j !== k))} />
+          onRemover={() => setItens(itens.filter((_, j) => j !== k))}
+          onCopiar={() => setItens([...itens.slice(0, k + 1), { ...i, id: novoItem().id, enunciado: '', cabecalho: undefined }, ...itens.slice(k + 1)])} />
       ))}
       <Box><Button variant="outlined" onClick={() => setItens([...itens, novoItem()])}>Adicionar pergunta</Button></Box>
 
