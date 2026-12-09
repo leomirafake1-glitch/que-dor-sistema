@@ -20,6 +20,8 @@ export interface Item {
   regioes?: string[];
   /** Tipo lista: nome de cada campo da linha (ex.: Nome do tratamento, Quando iniciou?). */
   campos?: string[];
+  /** Réguas da mesma pergunta: itens seguidos com o mesmo grupo aparecem juntos, com a frase (cabecalho) do primeiro em cima. */
+  grupo?: string;
   obrigatorio: boolean;
   subescala?: string;
   secao?: string;

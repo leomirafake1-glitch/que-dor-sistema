@@ -36,8 +36,8 @@ export default function PerguntaItem({ item, numero, valor, onChange }: Props) {
   );
   const idRotulo = `rotulo-${item.id}`;
   const titulo = (
-    <FormLabel id={idRotulo} sx={{ color: 'text.primary', fontWeight: 600, fontSize: '1.05rem', mb: 1.5, '&.Mui-focused': { color: 'text.primary' } }}>
-      {numero}. {item.enunciado}{item.obrigatorio ? ' *' : ''}
+    <FormLabel id={idRotulo} sx={{ color: 'text.primary', fontWeight: item.grupo ? 400 : 600, fontSize: '1.05rem', mb: item.grupo ? 0 : 1.5, '&.Mui-focused': { color: 'text.primary' } }}>
+      {item.grupo ? '' : `${numero}. `}{item.enunciado}{item.obrigatorio ? ' *' : ''}
     </FormLabel>
   );
 

@@ -64,8 +64,10 @@ function FaixasEditor({ nome, valor, onChange }: { nome: string; valor: RegraTxt
   );
 }
 
-function ItemEditor({ item, n, total, onChange, onMover, onRemover, onCopiar }: {
-  item: Item; n: number; total: number; onChange: (i: Item) => void; onMover: (d: -1 | 1) => void; onRemover: () => void; onCopiar: () => void;
+function ItemEditor({ item, n, total, onChange, onMover, onRemover, extras, onBloco, onCopiar }: {
+  item: Item; n: number; total: number; onChange: (i: Item) => void; onMover: (d: -1 | 1) => void; onRemover: () => void;
+  /** Réguas 2, 3... desta pergunta (itens seguintes do mesmo grupo). */
+  extras: Item[]; onBloco: (principal: Item, extras: Item[]) => void; onCopiar: () => void;
 }) {
   const mudarTipo = (tipo: TipoItem) => {
     const base: Item = { id: item.id, tipo, enunciado: item.enunciado, obrigatorio: item.obrigatorio, subescala: naoPontua(tipo) ? undefined : item.subescala ?? 'Total', secao: item.secao, cabecalho: item.cabecalho };
@@ -83,12 +85,17 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover, onCopiar }: 
         <Box>
           <Tooltip title="Subir"><span><IconButton aria-label="Subir" disabled={n === 1} onClick={() => onMover(-1)}><ArrowUpwardIcon /></IconButton></span></Tooltip>
           <Tooltip title="Descer"><span><IconButton aria-label="Descer" disabled={n === total} onClick={() => onMover(1)}><ArrowDownwardIcon /></IconButton></span></Tooltip>
-          <Tooltip title="Criar outra igual logo abaixo (mesmo tipo, régua e tela)"><IconButton aria-label="Criar outra igual abaixo" onClick={onCopiar}><ContentCopyIcon /></IconButton></Tooltip>
+          <Tooltip title="Duplicar esta pergunta logo abaixo"><IconButton aria-label="Duplicar pergunta" onClick={onCopiar}><ContentCopyIcon /></IconButton></Tooltip>
           <Tooltip title="Remover"><span><IconButton aria-label="Remover pergunta" disabled={total === 1} onClick={onRemover}><DeleteIcon /></IconButton></span></Tooltip>
         </Box>
       </Stack>
       <Stack spacing={2}>
-        <TextField fullWidth multiline label="Enunciado" helperText={item.secao ? 'Numa tela com várias réguas, aqui vai só o nome de cada uma (ex.: Humor). A frase comum vai em "Texto acima da pergunta" da primeira.' : undefined} value={item.enunciado} onChange={(e) => onChange({ ...item, enunciado: e.target.value })} />
+        {item.grupo ? (
+          <TextField fullWidth multiline label="Pergunta (frase em cima das réguas)" value={item.cabecalho ?? ''}
+            onChange={(e) => onChange({ ...item, cabecalho: e.target.value })} />
+        ) : (
+          <TextField fullWidth multiline label="Enunciado" value={item.enunciado} onChange={(e) => onChange({ ...item, enunciado: e.target.value })} />
+        )}
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <TextField select size="small" label="Tipo" value={item.tipo} sx={{ minWidth: 200 }} onChange={(e) => mudarTipo(e.target.value as TipoItem)}>
             {TIPOS.map((t) => <MenuItem key={t.v} value={t.v}>{t.r}</MenuItem>)}
@@ -106,6 +113,28 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover, onCopiar }: 
             <TextField size="small" label="Rótulo do mínimo" value={item.rotuloMin ?? ''} onChange={(e) => onChange({ ...item, rotuloMin: e.target.value })} />
             <TextField size="small" label="Rótulo do máximo" value={item.rotuloMax ?? ''} onChange={(e) => onChange({ ...item, rotuloMax: e.target.value })} />
           </Stack>
+        )}
+        {item.tipo === 'escala' && (
+          item.grupo ? (
+            <Stack spacing={1} role="group" aria-label="Réguas desta pergunta">
+              <Typography variant="body2" color="text.secondary">Réguas desta pergunta (todas na mesma tela, com a mesma escala):</Typography>
+              {[item, ...extras].map((x, k) => (
+                <Stack key={x.id} direction="row" spacing={1} alignItems="center">
+                  <TextField size="small" fullWidth label={`Régua ${k + 1}`} placeholder="Ex.: Humor" value={x.enunciado}
+                    onChange={(e) => (k === 0 ? onChange({ ...item, enunciado: e.target.value })
+                      : onBloco(item, extras.map((y) => (y.id === x.id ? { ...y, enunciado: e.target.value } : y))))} />
+                  <IconButton aria-label={`Remover régua ${k + 1}`} disabled={k === 0}
+                    onClick={() => (extras.length === 1
+                      ? onBloco({ ...item, grupo: undefined, enunciado: item.enunciado || (item.cabecalho ?? ''), cabecalho: item.enunciado ? item.cabecalho : undefined }, [])
+                      : onBloco(item, extras.filter((y) => y.id !== x.id)))}><DeleteIcon /></IconButton>
+                </Stack>
+              ))}
+              <Box><Button size="small" onClick={() => onBloco(item, [...extras, { ...item, id: novoItem().id, enunciado: '', cabecalho: undefined }])}>Adicionar outra régua</Button></Box>
+            </Stack>
+          ) : (
+            <Box><Button size="small" variant="outlined" onClick={() => onBloco({ ...item, grupo: item.id, cabecalho: item.enunciado, enunciado: '' }, [{ ...item, id: novoItem().id, enunciado: '', cabecalho: undefined, grupo: item.id }])}>
+              Várias réguas nesta pergunta</Button></Box>
+          )
         )}
         {item.tipo === 'escolha' && (
           <Stack spacing={1}>
@@ -140,9 +169,9 @@ function ItemEditor({ item, n, total, onChange, onMover, onRemover, onCopiar }: 
           <TextField size="small" label="Tela (opcional)" value={item.secao ?? ''} sx={{ minWidth: 200 }}
             helperText="Perguntas seguidas com o mesmo nome aparecem juntas numa tela só"
             onChange={(e) => onChange({ ...item, secao: e.target.value || undefined })} />
-          <TextField size="small" fullWidth multiline label="Texto acima da pergunta (opcional)" value={item.cabecalho ?? ''}
+          {!item.grupo && <TextField size="small" fullWidth multiline label="Texto acima da pergunta (opcional)" value={item.cabecalho ?? ''}
             helperText='Ex.: "Marque na escala de 0 a 10 o quanto a dor interferiu na sua:"'
-            onChange={(e) => onChange({ ...item, cabecalho: e.target.value || undefined })} />
+            onChange={(e) => onChange({ ...item, cabecalho: e.target.value || undefined })} />}
         </Stack>
         {item.tipo === 'mapa_corporal' && (
           <Typography variant="body2" color="text.secondary">O paciente marca regiões no desenho do corpo (19 regiões). Pontua o número de regiões marcadas.</Typography>
@@ -242,10 +271,17 @@ export default function EditorQuestionario() {
     }
   };
 
-  const mover = (k: number, d: -1 | 1) => {
-    const n = [...itens];
-    [n[k], n[k + d]] = [n[k + d], n[k]];
-    setItens(n);
+  // Pergunta = bloco de itens seguidos do mesmo grupo (várias réguas) ou um item só.
+  const blocos: [number, number][] = [];
+  itens.forEach((i, k) => {
+    const ult = blocos[blocos.length - 1];
+    if (ult && i.grupo && itens[k - 1].grupo === i.grupo) ult[1] = k + 1;
+    else blocos.push([k, k + 1]);
+  });
+  const mover = (b: number, d: -1 | 1) => {
+    const lista = blocos.map(([s, e]) => itens.slice(s, e));
+    [lista[b], lista[b + d]] = [lista[b + d], lista[b]];
+    setItens(lista.flat());
   };
 
   return (
@@ -263,13 +299,29 @@ export default function EditorQuestionario() {
       </Paper>
 
       <Typography variant="h6">Perguntas</Typography>
-      {itens.map((i, k) => (
-        <ItemEditor key={i.id} item={i} n={k + 1} total={itens.length}
-          onChange={(novo) => setItens(itens.map((x, j) => (j === k ? novo : x)))}
-          onMover={(d) => mover(k, d)}
-          onRemover={() => setItens(itens.filter((_, j) => j !== k))}
-          onCopiar={() => setItens([...itens.slice(0, k + 1), { ...i, id: novoItem().id, enunciado: '', cabecalho: undefined }, ...itens.slice(k + 1)])} />
-      ))}
+      {blocos.map(([s, e], b) => {
+        const i = itens[s];
+        const extras = itens.slice(s + 1, e);
+        // As réguas extras seguem a escala, os rótulos, a subescala e a tela da primeira.
+        const bloco = (p: Item, xs: Item[]) => setItens([
+          ...itens.slice(0, s), p,
+          ...(p.grupo ? xs.map((x) => ({ ...x, tipo: p.tipo, min: p.min, max: p.max, rotuloMin: p.rotuloMin, rotuloMax: p.rotuloMax,
+            subescala: p.subescala, obrigatorio: p.obrigatorio, secao: p.secao, grupo: p.grupo })) : xs),
+          ...itens.slice(e),
+        ]);
+        return (
+          <ItemEditor key={i.id} item={i} n={b + 1} total={blocos.length} extras={extras}
+            onBloco={bloco}
+            onChange={(novo) => bloco(novo, novo.grupo ? extras : extras.map((x) => ({ ...x, grupo: undefined })))}
+            onMover={(d) => mover(b, d)}
+            onRemover={() => setItens([...itens.slice(0, s), ...itens.slice(e)])}
+            onCopiar={() => {
+              const ids = itens.slice(s, e).map(() => novoItem().id);
+              const copia = itens.slice(s, e).map((x, j) => ({ ...x, id: ids[j], ...(x.grupo ? { grupo: ids[0] } : {}) }));
+              setItens([...itens.slice(0, e), ...copia, ...itens.slice(e)]);
+            }} />
+        );
+      })}
       <Box><Button variant="outlined" onClick={() => setItens([...itens, novoItem()])}>Adicionar pergunta</Button></Box>
 
       <Divider />
@@ -289,7 +341,7 @@ export default function EditorQuestionario() {
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Pré-visualização (como o paciente vê)</Typography>
           {meta.instrucoes && <Typography color="text.secondary" paragraph>{meta.instrucoes}</Typography>}
-          <Stack spacing={3}>{itens.map((i, k) => <PerguntaItem key={i.id} item={i} numero={k + 1} valor={respPrevia[i.id]} onChange={(v) => setRespPrevia((r) => ({ ...r, [i.id]: v }))} />)}</Stack>
+          <Stack spacing={3}>{itens.map((i, k) => <Box key={i.id}>{i.cabecalho && <Typography fontWeight={600} mb={1.5} sx={{ whiteSpace: 'pre-wrap' }}>{i.cabecalho}</Typography>}<PerguntaItem item={i} numero={k + 1} valor={respPrevia[i.id]} onChange={(v) => setRespPrevia((r) => ({ ...r, [i.id]: v }))} /></Box>)}</Stack>
         </Paper>
       )}
 

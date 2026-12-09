@@ -13,7 +13,8 @@ export function paginar(itens: Item[]): Item[][] {
   const paginas: Item[][] = [];
   for (const i of itens) {
     const ultima = paginas[paginas.length - 1];
-    if (i.secao && ultima && ultima[0].secao === i.secao) ultima.push(i);
+    const anterior = ultima?.[ultima.length - 1];
+    if ((i.secao && ultima && ultima[0].secao === i.secao) || (i.grupo && anterior?.grupo === i.grupo)) ultima.push(i);
     else paginas.push([i]);
   }
   return paginas;
